@@ -1,11 +1,12 @@
 name: CI
 
-# Lightweight gate on every push and pull request: the three TypeScript scopes
+# Lightweight gate on pushes to main and pull requests: the three TypeScript scopes
 # plus the Vitest suite. Packaging/Electron are NOT exercised here (that's the
 # Release workflow) — this stays fast.
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 # Cancel an in-progress run when new commits land on the same ref.
