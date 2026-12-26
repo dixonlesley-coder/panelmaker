@@ -209,7 +209,7 @@ jobs:
           npx electron-builder --publish "${PUBLISH}" ${NOTARIZE_FLAG}
 
       - name: Upload installers as workflow artifacts
-        if: always()
+        if: ${{ !cancelled() && !startsWith(github.ref, 'refs/tags/v') && inputs.publish != true }}
         uses: actions/upload-artifact@v4
         with:
           name: panelmaker-${{ matrix.os }}
@@ -221,3 +221,5 @@ jobs:
             release/*.deb
             release/latest*.yml
           if-no-files-found: ignore
+          retention-days: 5
+          compression-level: 0
